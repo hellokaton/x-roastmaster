@@ -54,8 +54,8 @@ cp .env.example .env
 
 1. **Twitter API** - 用于获取 Twitter 用户数据
 
-   - 注册链接: [twitterapi](https://twitterapi.io/?ref=katon)
-   - 注册赠送 100,000 积分
+   - TwitterAPI.io 已停服。要使用 Blipbird，请在 `.env` 中填写单独的 `BLIPBIRD_API_KEY`。用户资料和推文查询按用量计费。
+   - 旧 `X_API_KEY` 仅用于原域名。新旧服务使用独立的缓存键，切换后首次查询会重新获取数据。
 
 2. **OpenAI API** - 用于进行 AI 分析
    - 可使用 [OpenRouter](https://openrouter.ai/) 作为代理服务
@@ -67,7 +67,7 @@ cp .env.example .env
 
 ```bash
 # Twitter API配置
-X_API_KEY=你的TwitterAPI密钥
+BLIPBIRD_API_KEY=你的Blipbird密钥
 
 # OpenAI配置
 OPENAI_URL=https://openrouter.ai/api/v1

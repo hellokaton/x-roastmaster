@@ -56,7 +56,10 @@ class Env:
 
 
 # Twitter API 配置
-X_API_KEY = Env.get("X_API_KEY")
+X_API_KEY = Env.get("X_API_KEY", "").strip()
+BLIPBIRD_API_KEY = Env.get("BLIPBIRD_API_KEY", "").strip()
+if not (X_API_KEY or BLIPBIRD_API_KEY):
+    raise ValueError("请配置 BLIPBIRD_API_KEY 或 X_API_KEY")
 
 # OpenAI 配置
 OPENAI_URL = Env.get("OPENAI_URL", "https://openrouter.ai/api/v1")

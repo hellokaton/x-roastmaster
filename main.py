@@ -8,7 +8,7 @@ import time
 
 from openai import OpenAI
 
-from config import OPENAI_URL, OPENAI_KEY, OPENAI_MODEL, X_API_KEY
+from config import OPENAI_URL, OPENAI_KEY, OPENAI_MODEL, X_API_KEY, BLIPBIRD_API_KEY
 from logger import logger
 from x_api import TwitterAPI
 
@@ -170,7 +170,7 @@ def main():
         use_cache = not args.no_cache
 
         # 初始化Twitter API
-        api = TwitterAPI(X_API_KEY, use_cache=use_cache)
+        api = TwitterAPI(X_API_KEY, use_cache=use_cache, blipbird_key=BLIPBIRD_API_KEY)
 
         # 如果需要清除缓存
         if args.clear_cache and use_cache:
